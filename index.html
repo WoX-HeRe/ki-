@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON PRIME | SYSTEM-2030</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;500;700&display=swap');
+
+        :root {
+            --neon-green: #00ff41;
+            --neon-blue: #00f2ff;
+            --neon-pink: #ff0055;
+            --bg-black: #050505;
+            --glass: rgba(0, 242, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: crosshair; }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--neon-blue);
+            font-family: 'Fira Code', monospace;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Glitch Background */
+        #scanner-line {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: rgba(0, 242, 255, 0.2);
+            z-index: 1000;
+            animation: scan 4s linear infinite;
+        }
+
+        @keyframes scan { 0% { top: 0; } 100% { top: 100vh; } }
+
+        .noise {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://media.giphy.com/media/oEI9uWUic2UCs/giphy.gif');
+            opacity: 0.03; pointer-events: none; z-index: 999;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px; position: relative; }
+
+        /* Header Section */
+        header {
+            border: 1px solid var(--neon-blue);
+            padding: 30px;
+            margin-bottom: 40px;
+            background: var(--glass);
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 95% 100%, 0 100%);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.1);
+        }
+
+        .system-status { font-size: 0.8rem; color: var(--neon-pink); text-transform: uppercase; margin-bottom: 10px; }
+
+        h1 { font-size: 3.5rem; text-transform: uppercase; letter-spacing: 5px; color: #fff; text-shadow: 3px 3px var(--neon-pink); }
+
+        /* Advanced Accordion */
+        .cyber-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #333;
+            margin-bottom: 20px;
+            transition: 0.4s;
+            overflow: hidden;
+        }
+
+        .cyber-card:hover { border-color: var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue); }
+
+        .card-header {
+            padding: 20px;
+            background: rgba(0, 242, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .card-content {
+            max-height: 0;
+            padding: 0 20px;
+            transition: max-height 0.5s ease-out, padding 0.3s;
+            color: #aaa;
+            font-size: 0.95rem;
+            background: #000;
+        }
+
+        .card-content.active {
+            max-height: 2000px; /* Long text support */
+            padding: 20px;
+            border-top: 1px solid var(--neon-blue);
+        }
+
+        /* Tech Specs Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .tech-box {
+            border: 1px solid #222;
+            padding: 15px;
+            font-size: 0.75rem;
+            color: #555;
+            position: relative;
+        }
+
+        .tech-box::before {
+            content: "DATA_STREAM_v2.030";
+            position: absolute; top: -10px; left: 10px;
+            background: var(--bg-black); padding: 0 5px; color: var(--neon-green);
+        }
+
+        /* Buttons */
+        .btn-launch {
+            display: block; width: 100%; padding: 20px;
+            background: transparent; border: 1px solid var(--neon-pink);
+            color: var(--neon-pink); font-family: 'Fira Code'; font-size: 1.5rem;
+            text-transform: uppercase; margin-top: 50px; text-decoration: none;
+            text-align: center; transition: 0.3s;
+        }
+
+        .btn-launch:hover { background: var(--neon-pink); color: #fff; box-shadow: 0 0 40px var(--neon-pink); }
+
+        footer {
+            margin-top: 60px; padding: 20px; border-top: 1px dashed #333;
+            text-align: center; font-size: 0.8rem;
+        }
+
+        .wox-signature { color: var(--neon-pink); font-weight: bold; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+<div id="scanner-line"></div>
+<div class="noise"></div>
+
+<div class="container">
+    <header>
+        <div class="system-status">System Status: Online | Encryption: AES-512 | Target: Ki-25_10</div>
+        <h1>Welcome Ki-25_10</h1>
+        <p style="color: var(--neon-green);">[LOG]: Our way is today: Web Browsing Strategy</p>
+        <p style="margin-top: 15px; color: #777;">
+            The digital infrastructure of 2030 is not merely a collection of servers; it is a sentient neural network where every packet of data carries the weight of human evolution. Browsing is no longer an act—it is an immersion into the stream of collective consciousness.
+        </p>
+    </header>
+
+    <div class="cyber-card">
+        <div class="card-header" onclick="toggleCard(this)">
+            <span>01 // WHAT IS WEB?</span>
+            <span>[+]</span>
+        </div>
+        <div class="card-content">
+            <p>The World Wide Web (WWW) is a sophisticated global information space where digital assets, documents, and multimedia resources are identified by Uniform Resource Locators (URLs). However, in the 2030 perspective, it is a multi-layered decentralized mesh of information. It operates on top of the physical Internet layer, utilizing the Hypertext Transfer Protocol (HTTP) to request and transmit data across planetary distances in milliseconds.</p>
+            <br>
+            <p>Historically conceived by Tim Berners-Lee in 1989, the Web has transitioned through three major eras: Web 1.0 (The Read-Only Static Era), Web 2.0 (The Social/Participatory Era), and the current Web 3.0 (The Semantic/Decentralized Era). Today, the web isn't just websites; it's the invisible glue connecting IoT devices, AI nodes, and neural interfaces. It is a living database of everything humanity has ever thought, felt, or engineered. To browse the web is to navigate the neurons of a global brain.</p>
+        </div>
+    </div>
+
+    <div class="cyber-card">
+        <div class="card-header" onclick="toggleCard(this)">
+            <span>02 // WHAT IS HTTP & HTTPS?</span>
+            <span>[+]</span>
+        </div>
+        <div class="card-content">
+            <p>HTTP (Hypertext Transfer Protocol) is the fundamental application-layer protocol that facilitates the transfer of hypermedia documents. It follows a classic client-server model where a web browser sends a request and the server returns a response. Without this protocol, the structured communication of the internet would collapse into unreadable noise.</p>
+            <br>
+            <p>HTTPS (Hypertext Transfer Protocol Secure) is the evolution of this protocol, integrated with SSL/TLS (Secure Sockets Layer/Transport Layer Security). In our modern 2030 landscape, HTTPS is the bare minimum requirement. It provides three layers of protection: Encryption (encoding data to keep it safe from eavesdroppers), Data Integrity (preventing data from being corrupted during transfer), and Authentication (proving that you are communicating with the intended website). In an era of constant cyber-warfare, HTTPS is your primary kinetic shield against man-in-the-middle attacks and packet sniffing.</p>
+        </div>
+    </div>
+
+    <div class="cyber-card">
+        <div class="card-header" onclick="toggleCard(this)">
+            <span>03 // WHY WE USE WEB?</span>
+            <span>[+]</span>
+        </div>
+        <div class="card-content">
+            <p>The utilization of the Web is the defining characteristic of modern civilization. We use it to transcend the physical limitations of space and time. It serves as the primary engine for global economic markets, allowing for instantaneous high-frequency trading and decentralized finance (DeFi) operations that bypass traditional banking hierarchies.</p>
+            <br>
+            <p>Beyond commerce, the Web is the ultimate repository of human knowledge—the Library of Alexandria but accessible from a device in your pocket. We use it for cognitive offloading, collaborative engineering, and maintaining social connections across vast distances. In 2030, the web is also the training ground for Large Language Models and Artificial General Intelligence. To exist without the web is to be disconnected from the pulse of modern reality; it is where we learn, work, fight, and dream.</p>
+        </div>
+    </div>
+
+    <div class="tech-grid">
+        <div class="tech-box">
+            <b>BROWSER_CORE_SPECS:</b><br>
+            Rendering Engine: Blink/V8 Next-Gen<br>
+            JS Execution: 0.0004ms per cycle<br>
+            GPU Acceleration: Enabled (Quantum-Grade)<br>
+            Privacy Level: Paranoid Mode
+        </div>
+        <div class="tech-box">
+            <b>NETWORK_TRAFFIC_ANALYSIS:</b><br>
+            Incoming Packets: 409,291/s<br>
+            Packet Loss: 0.0000001%<br>
+            Node Location: Unknown (Masked)<br>
+            Protocols: QUIC, HTTP/3, IPV6
+        </div>
+        <div class="tech-box">
+            <b>SYSTEM_LOGS:</b><br>
+            > Initializing Web_Crawler...<br>
+            > Bypassing Firewalls... [SUCCESS]<br>
+            > Scrapping Metadata... [IN_PROGRESS]<br>
+            > Welcome to the Future, WoX.
+        </div>
+    </div>
+
+    <a href="https://your-github-game-link.com" class="btn-launch">Execute Web Game .exe</a>
+
+    <footer>
+        <p>SYSTEM ARCHITECTURE BY <span class="wox-signature">WoX</span></p>
+        <p>© 2030 NEON PRIME INDUSTRIES | ALL RIGHTS RESERVED</p>
+    </footer>
+</div>
+
+<script>
+    function toggleCard(header) {
+        const content = header.nextElementSibling;
+        const icon = header.querySelectorAll('span')[1];
+        
+        content.classList.toggle('active');
+        
+        if(content.classList.contains('active')) {
+            icon.innerText = '[-]';
+            header.style.color = 'var(--neon-pink)';
+        } else {
+            icon.innerText = '[+]';
+            header.style.color = 'var(--neon-blue)';
+        }
+    }
+
+    // Auto-typing effect for header
+    console.log("System Initialized... Welcome WoX.");
+</script>
+
+</body>
+</html>
